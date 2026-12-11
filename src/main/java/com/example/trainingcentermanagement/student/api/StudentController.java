@@ -64,7 +64,7 @@ public class StudentController {
 
    @GetMapping
    public ResponseEntity<StudentPageResponse> getAllStudent (@RequestParam(defaultValue = "0") @Min(0) int page,
-       @RequestParam(defaultValue = "0") @Min(1) int size) {
+       @RequestParam(defaultValue = "10") @Min(1) int size) {
       PageResult<Student> result = listStudentService.execute(page, size);
       List<StudentResponse> students = result.items().stream().map(student -> new StudentResponse(student.getId(),
           student.getFullName(),
